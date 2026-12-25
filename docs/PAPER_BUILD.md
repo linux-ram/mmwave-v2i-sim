@@ -26,6 +26,8 @@ bash scripts/build_paper.sh
 
 This regenerates GUI preview figures for the paper, then compiles `paper/main.tex` with **Tectonic** if available, otherwise **pdfLaTeX**.
 
+The build regenerates `docs/images/preview_map.png`, `docs/images/preview_packing.png`, `paper/figures/fig_gui_map.png`, `paper/figures/fig_gui_packing.png` and `paper/main.pdf`, so `git status` can show changes to these committed files after a build. The committed `paper/main.pdf` was built with Tectonic, and pdfLaTeX gives different fonts and line breaks. Commit the regenerated files only when the change is intended.
+
 ## Figures only
 
 ```bash

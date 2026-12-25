@@ -17,11 +17,20 @@ python scripts/demo_city_presets.py
 
 ## Map-matched routes
 
-Use CSV routes clipped to preset bounds:
+The research engine can read vehicle positions from a CSV route file. Positions outside the preset bounds are clipped to those bounds. To use it, set `mobility.mode: map_matched` and `mobility.route_source` to the CSV file, for example `configs/routes_example_mapmatched.csv`.
 
-```bash
-python -m mmwave_v2i_sim.cli --config configs/scenario_legacy_research.yaml
-# mobility.mode: map_matched + mobility.route_source: configs/routes_example_mapmatched.csv
+The command line does not run the research engine. `python -m mmwave_v2i_sim.cli --config configs/scenario_legacy_research.yaml` still runs `sim_engine`. Run the research engine from Python instead:
+
+```python
+from pathlib import Path
+
+from mmwave_v2i_sim.config.schema import load_scenario_config
+from mmwave_v2i_sim.core.engine import SimulationEngine
+
+cfg = load_scenario_config(Path("configs/scenario_legacy_research.yaml"))
+cfg.mobility.mode = "map_matched"
+cfg.mobility.route_source = "configs/routes_example_mapmatched.csv"
+artifacts = SimulationEngine(cfg).run()
 ```
 
 ## Default GUI path (MATLAB parity)
