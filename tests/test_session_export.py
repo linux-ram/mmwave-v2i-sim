@@ -4,7 +4,6 @@ import json
 import zipfile
 from pathlib import Path
 
-import numpy as np
 
 from mmwave_v2i_sim.sim_engine.engine import SimSession
 from mmwave_v2i_sim.sim_engine.session_export import (

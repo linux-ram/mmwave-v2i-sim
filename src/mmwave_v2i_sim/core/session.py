@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 
@@ -47,7 +47,8 @@ class SimulationSession:
         self.trim_history.clear()
         self.util_history.clear()
         self.route_history.clear()
-        return self.step()
+        # The first step always exists for any configured run length >= 1.
+        return cast(StepSnapshot, self.step())
 
     def step(self) -> StepSnapshot | None:
         max_steps = self.config.run.steps

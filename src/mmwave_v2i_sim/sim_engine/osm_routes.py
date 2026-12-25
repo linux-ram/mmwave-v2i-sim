@@ -8,6 +8,7 @@ loader.py will fall back to the bundled vehicularRoutes.mat paths.
 from __future__ import annotations
 
 import math
+from typing import Any
 from pathlib import Path
 
 import numpy as np
@@ -27,8 +28,8 @@ _CACHE_GRAPHML = _ASSETS / "osm_road_graph.graphml"
 _CACHE_NPZ = _ASSETS / "osm_routes_50.npz"
 
 try:
-    import osmnx as ox  # type: ignore[import]
-    import networkx as nx  # type: ignore[import]
+    import osmnx as ox  # type: ignore[import-not-found]
+    import networkx as nx  # type: ignore[import-untyped]
     OSM_AVAILABLE = True
 except ImportError:
     OSM_AVAILABLE = False
@@ -55,31 +56,31 @@ def _latlon_to_local(lat: float, lon: float) -> tuple[float, float]:
 # Graph / route building
 # ---------------------------------------------------------------------------
 
-def _fetch_or_load_graph():  # type: ignore[return]
+def _fetch_or_load_graph() -> Any:
     """Return an OSM driveable graph, loading from cache if present."""
     if not OSM_AVAILABLE:
         raise ImportError("osmnx is required for OSM route generation")
 
     if _CACHE_GRAPHML.is_file():
-        G = ox.load_graphml(str(_CACHE_GRAPHML))  # type: ignore[attr-defined]
+        G = ox.load_graphml(str(_CACHE_GRAPHML))
     else:
-        G = ox.graph_from_point(  # type: ignore[attr-defined]
+        G = ox.graph_from_point(
             (BSP_CENTER_LAT, BSP_CENTER_LON),
             dist=BSP_RADIUS_M,
             network_type="drive",
             simplify=True,
         )
         _ASSETS.mkdir(parents=True, exist_ok=True)
-        ox.save_graphml(G, filepath=str(_CACHE_GRAPHML))  # type: ignore[attr-defined]
+        ox.save_graphml(G, filepath=str(_CACHE_GRAPHML))
     return G
 
 
-def _node_to_local(G, node_id: int) -> tuple[float, float]:  # type: ignore[type-arg]
+def _node_to_local(G: Any, node_id: int) -> tuple[float, float]:
     data = G.nodes[node_id]
     return _latlon_to_local(data["y"], data["x"])
 
 
-def _route_to_xyz(G, path_nodes: list[int]) -> np.ndarray:  # type: ignore[type-arg]
+def _route_to_xyz(G: Any, path_nodes: list[int]) -> np.ndarray:
     """Return Nx3 array of x,y,z for a node-list route."""
     pts = []
     for nid in path_nodes:
@@ -169,5 +170,5 @@ def load_or_generate_osm_routes(n_routes: int = 50, n_steps: int = 200) -> list[
     save_dict = {f"route{i}": r for i, r in enumerate(routes)}
     save_dict["n_routes"] = np.array(len(routes))
     _ASSETS.mkdir(parents=True, exist_ok=True)
-    np.savez(_CACHE_NPZ, **save_dict)
+    np.savez(_CACHE_NPZ, **save_dict)  # type: ignore[arg-type]  # numpy stub types the 2nd positional arg as allow_pickle
     return routes

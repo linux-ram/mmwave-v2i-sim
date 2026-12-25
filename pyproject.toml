@@ -52,3 +52,15 @@ target-version = "py311"
 python_version = "3.11"
 strict = true
 warn_unused_configs = true
+
+
+# PyYAML and SciPy ship no type information and have no stub packages installed.
+[[tool.mypy.overrides]]
+module = ["yaml", "scipy.*"]
+ignore_missing_imports = true
+
+# matplotlib's Qt canvas classes are unannotated, so calls to them and to
+# draw_idle() in the GUI module cannot be checked.
+[[tool.mypy.overrides]]
+module = ["mmwave_v2i_sim.ui.app"]
+disallow_untyped_calls = false

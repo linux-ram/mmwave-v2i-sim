@@ -175,13 +175,13 @@ class SimulationEngine:
                     throughput_samples.append(throughput)
                     latency_samples_ms.append(latency_ms)
 
-        utilization = np.array(utilization_samples, dtype=float)
-        trim_loss = 1.0 - utilization
-        throughput = np.array(throughput_samples, dtype=float)
-        if throughput.size == 0:
+        utilization_arr = np.array(utilization_samples, dtype=float)
+        trim_loss_arr = 1.0 - utilization_arr
+        throughput_arr = np.array(throughput_samples, dtype=float)
+        if throughput_arr.size == 0:
             fairness_jain = 0.0
         else:
-            fairness_jain = float((throughput.sum() ** 2) / (throughput.size * (throughput**2).sum()))
+            fairness_jain = float((throughput_arr.sum() ** 2) / (throughput_arr.size * (throughput_arr**2).sum()))
 
         phase_order_valid = True
         for step in range(steps):
@@ -197,8 +197,8 @@ class SimulationEngine:
             phases=phases,
             config_fingerprint=self._config_fingerprint(),
             phase_order_valid=phase_order_valid,
-            mean_utilization=float(utilization.mean()),
-            mean_trim_loss=float(trim_loss.mean()),
+            mean_utilization=float(utilization_arr.mean()),
+            mean_trim_loss=float(trim_loss_arr.mean()),
             mean_blockage_ratio=float(np.mean(blockage_samples) if blockage_samples else 0.0),
             mean_latency_ms=float(np.mean(latency_samples_ms) if latency_samples_ms else 0.0),
             fairness_jain=fairness_jain,

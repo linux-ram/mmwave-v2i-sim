@@ -5,6 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
 
 _LINE_STYLES = ["-", "--", "-.", ":"]
 # Distinct filled markers per series (triangle, circle, diamond, square, …).
@@ -30,7 +34,7 @@ def style_for_series_index(idx: int) -> tuple[str, str]:
 
 
 def draw_trim_trend_panel(
-    ax: object,
+    ax: Axes,
     series_list: list[TrimPlotSeries],
     series_styles: dict[tuple[int, str, float], tuple[str, str]] | None = None,
 ) -> None:
@@ -41,28 +45,28 @@ def draw_trim_trend_panel(
       - 2-4 runs   -> faint gray runs + thin gray mean (no error bars).
       - 5+ runs    -> faint gray runs + thin gray mean + thin error bars.
     """
-    ax.clear()  # type: ignore[union-attr]
-    ax.set_title(  # type: ignore[union-attr]
+    ax.clear()
+    ax.set_title(
         "Trim Loss vs Step  (% of resource block area unused per step)",
         fontsize=10, fontweight="bold",
     )
-    ax.set_xlabel("Simulation Step", fontsize=9, fontweight="bold")  # type: ignore[union-attr]
-    ax.set_ylabel("Trim Loss (%)", fontsize=9, fontweight="bold")  # type: ignore[union-attr]
-    ax.tick_params(labelsize=9)  # type: ignore[union-attr]
-    for lbl in ax.get_xticklabels() + ax.get_yticklabels():  # type: ignore[union-attr]
+    ax.set_xlabel("Simulation Step", fontsize=9, fontweight="bold")
+    ax.set_ylabel("Trim Loss (%)", fontsize=9, fontweight="bold")
+    ax.tick_params(labelsize=9)
+    for lbl in ax.get_xticklabels() + ax.get_yticklabels():
         lbl.set_fontweight("bold")
-    ax.grid(True, alpha=0.25, color="grey")  # type: ignore[union-attr]
+    ax.grid(True, alpha=0.25, color="grey")
 
     has_data = any(s.runs for s in series_list)
     if not has_data:
-        ax.text(  # type: ignore[union-attr]
+        ax.text(
             0.5, 0.5, "Complete a run to plot trim loss",
-            ha="center", va="center", transform=ax.transAxes,  # type: ignore[union-attr]
+            ha="center", va="center", transform=ax.transAxes,
             color="grey", fontsize=9,
         )
         return
 
-    legend_handles: list = []
+    legend_handles: list[Any] = []
     legend_labels: list[str] = []
 
     for si, series in enumerate(series_list):
@@ -88,7 +92,7 @@ def draw_trim_trend_panel(
         if n_runs == 1:
             y = np.array(series.runs[0]) * 100.0
             x = np.arange(1, len(y) + 1)
-            line, = ax.plot(  # type: ignore[union-attr]
+            line, = ax.plot(
                 x, y, linestyle=ls, marker=mk, color=color,
                 markersize=5, markerfacecolor=color, markeredgecolor=color,
                 linewidth=0.6, label=label,
@@ -101,7 +105,7 @@ def draw_trim_trend_panel(
             x = np.arange(1, min_len + 1)
 
             for run in arr:
-                ax.plot(  # type: ignore[union-attr]
+                ax.plot(
                     x, run, linestyle="--", color=_FAINT_RUN_GRAY,
                     linewidth=0.5, alpha=0.45,
                 )
@@ -110,7 +114,7 @@ def draw_trim_trend_panel(
             std = arr.std(axis=0)
 
             if n_runs >= _ERRORBAR_MIN_RUNS:
-                container = ax.errorbar(  # type: ignore[union-attr]
+                container = ax.errorbar(
                     x, mean, yerr=std, fmt="", linestyle=ls, marker=mk, color=color,
                     markersize=5, markerfacecolor=color, markeredgecolor=color,
                     linewidth=0.6, elinewidth=0.6, ecolor=color,
@@ -119,7 +123,7 @@ def draw_trim_trend_panel(
                 )
                 legend_handles.append(container)
             else:
-                line, = ax.plot(  # type: ignore[union-attr]
+                line, = ax.plot(
                     x, mean, linestyle=ls, marker=mk, color=color,
                     markersize=5, markerfacecolor=color, markeredgecolor=color,
                     linewidth=0.6, label=label,
@@ -128,4 +132,4 @@ def draw_trim_trend_panel(
             legend_labels.append(label)
 
     if legend_handles:
-        ax.legend(legend_handles, legend_labels, fontsize=7, loc="upper right")  # type: ignore[union-attr]
+        ax.legend(legend_handles, legend_labels, fontsize=7, loc="upper right")

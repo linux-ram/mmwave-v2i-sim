@@ -9,10 +9,6 @@ import numpy as np
 
 from mmwave_v2i_sim.sim_engine.guillotine_packer import (
     PackingResult,
-    _Rect,
-    _merge_free_list,
-    _score_best_short_side_fit,
-    _split_free_rect,
     determine_packing,
 )
 

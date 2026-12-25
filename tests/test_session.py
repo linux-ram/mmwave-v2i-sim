@@ -16,8 +16,8 @@ def test_sim_session_step_advances_i_num() -> None:
 def test_sim_session_deterministic_replay() -> None:
     a = SimSession(n_vehicle=10, seed=12345)
     b = SimSession(n_vehicle=10, seed=12345)
-    sa = a.reset()
-    sb = b.reset()
+    a.reset()
+    b.reset()
     for _ in range(5):
         na = a.step()
         nb = b.step()

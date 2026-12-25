@@ -7,12 +7,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from mmwave_v2i_sim.sim_engine.constants import PACK_PAD
-from mmwave_v2i_sim.sim_engine.engine import SimSession
+from mmwave_v2i_sim.sim_engine.engine import SimSession, StepSnapshot
 from mmwave_v2i_sim.sim_engine.trim_plot import TrimPlotSeries, draw_trim_trend_panel
 from mmwave_v2i_sim.sim_engine.visualize import draw_figure1_map, draw_figure2_packing
 
 
-def _session(n_vehicle: int = 5, seed: int = 99, algo: str = "guillotine") -> tuple:
+def _session(n_vehicle: int = 5, seed: int = 99, algo: str = "guillotine") -> tuple[SimSession, StepSnapshot]:
     session = SimSession(n_vehicle=n_vehicle, seed=seed, packing_algorithm=algo)
     snap = session.reset()
     return session, snap
@@ -122,7 +122,9 @@ def test_trim_plot_individual_runs_plus_mean() -> None:
     series = [TrimPlotSeries(n_vehicle=10, algorithm="guillotine", runs=runs)]
     draw_trim_trend_panel(ax, series)
     # 3 faint individual run lines should be present (plus optional mean line)
-    plain_lines = [ln for ln in ax.get_lines() if ln.get_alpha() is not None and ln.get_alpha() < 0.6]
+    plain_lines = [
+        ln for ln in ax.get_lines() if (alpha := ln.get_alpha()) is not None and alpha < 0.6
+    ]
     assert len(plain_lines) >= 3
     plt.close(fig)
 

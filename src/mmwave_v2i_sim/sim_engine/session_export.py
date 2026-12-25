@@ -164,14 +164,14 @@ def _trim_steps_csv_rows(
 def _write_trim_steps_csv(rows: list[dict[str, Any]]) -> str:
     buf = io.StringIO()
     if not rows:
-        writer = csv.writer(buf)
-        writer.writerow(
+        plain_writer = csv.writer(buf)
+        plain_writer.writerow(
             ["run_index", "step_index", "i_num", "trim_loss", "trim_loss_pct", "n_rsb_left_unpacked"]
         )
         return buf.getvalue()
-    writer = csv.DictWriter(buf, fieldnames=list(rows[0].keys()))
-    writer.writeheader()
-    writer.writerows(rows)
+    dict_writer = csv.DictWriter(buf, fieldnames=list(rows[0].keys()))
+    dict_writer.writeheader()
+    dict_writer.writerows(rows)
     return buf.getvalue()
 
 
@@ -244,4 +244,5 @@ def load_workspace_npz(path: Path) -> dict[str, Any]:
         loaded = np.load(io.BytesIO(data), allow_pickle=True)
     else:
         loaded = np.load(path, allow_pickle=True)
-    return loaded["workspace"].item()
+    workspace: dict[str, Any] = loaded["workspace"].item()
+    return workspace

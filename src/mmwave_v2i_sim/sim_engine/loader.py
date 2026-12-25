@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import cast
 import json
 import logging
 from pathlib import Path
@@ -27,7 +28,7 @@ class RouteData:
     def position_at(self, veh_idx: int, step_idx: int) -> np.ndarray:
         route = self.veh_positions[veh_idx]
         idx = min(step_idx, route.shape[0] - 1)
-        return route[idx]
+        return cast(np.ndarray, route[idx])
 
 
 def _col_xyz(path: np.ndarray) -> np.ndarray:

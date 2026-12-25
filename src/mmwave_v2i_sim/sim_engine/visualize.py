@@ -8,6 +8,7 @@ from typing import Optional
 
 import matplotlib.image as mpimg
 import numpy as np
+from matplotlib.axes import Axes
 from matplotlib.patches import Polygon, Rectangle
 
 from mmwave_v2i_sim.sim_engine.constants import (
@@ -104,9 +105,9 @@ def _format_unpacked_vehicle_numbers(vehicle_nums: list[int], per_line: int = 10
     return "\n".join(lines)
 
 
-def _style_axes_bold(ax: object) -> None:
-    ax.tick_params(labelsize=9, width=1.0)  # type: ignore[union-attr]
-    for lbl in ax.get_xticklabels() + ax.get_yticklabels():  # type: ignore[union-attr]
+def _style_axes_bold(ax: Axes) -> None:
+    ax.tick_params(labelsize=9, width=1.0)
+    for lbl in ax.get_xticklabels() + ax.get_yticklabels():
         lbl.set_fontweight("bold")
 
 
@@ -118,7 +119,7 @@ def _aerial_image() -> np.ndarray:
 
 
 def plot_arc(
-    ax: object,
+    ax: Axes,
     a_rad: float,
     center_x: float,
     center_y: float,
@@ -138,7 +139,7 @@ def plot_arc(
         linewidth=2,
         alpha=0.85,
     )
-    ax.add_patch(patch)  # type: ignore[union-attr]
+    ax.add_patch(patch)
     return patch
 
 
@@ -162,18 +163,18 @@ def _classify_vehicles(snap: StepSnapshot) -> dict[int, str]:
 
 
 def draw_figure1_map(
-    ax: object,
+    ax: Axes,
     snap: StepSnapshot,
     route_display: str = "full",
     run_progress: str | None = None,
 ) -> None:
-    from matplotlib.lines import Line2D  # type: ignore[import]
+    from matplotlib.lines import Line2D
 
-    ax.clear()  # type: ignore[union-attr]
+    ax.clear()
     img = _aerial_image()
-    ax.imshow(  # type: ignore[union-attr]
+    ax.imshow(
         img,
-        extent=[MAP_XLIM[0], MAP_XLIM[1], MAP_YLIM[0], MAP_YLIM[1]],
+        extent=(MAP_XLIM[0], MAP_XLIM[1], MAP_YLIM[0], MAP_YLIM[1]),
         origin="upper",
         zorder=0,
     )
@@ -189,14 +190,14 @@ def draw_figure1_map(
         status = status_by_vid[veh.vehicle_id]
 
         if status == "no_los":
-            ax.add_patch(  # type: ignore[union-attr]
+            ax.add_patch(
                 Rectangle(
                     (x_ms - 4, y_ms - 4), 8, 8,
                     facecolor=COLOR_NO_LOS, edgecolor="#666666",
                     linewidth=1.0, alpha=0.7, zorder=3,
                 )
             )
-            ax.text(  # type: ignore[union-attr]
+            ax.text(
                 x_ms + 8, y_ms + 8, label, fontsize=8, fontweight="bold",
                 color="#555555", zorder=6,
             )
@@ -216,7 +217,7 @@ def draw_figure1_map(
             alpha_route = 0.9
 
         if len(seg) > 1:
-            ax.plot(  # type: ignore[union-attr]
+            ax.plot(
                 seg[:, 0], seg[:, 1], "-r", linewidth=2.5, alpha=alpha_route, zorder=3,
             )
 
@@ -224,32 +225,32 @@ def draw_figure1_map(
         plot_arc(ax, np.radians(theta), x_ms, y_ms)
 
         face = COLOR_LOS_PACKED if status == "packed" else COLOR_LOS_UNPACKED
-        ax.add_patch(  # type: ignore[union-attr]
+        ax.add_patch(
             Rectangle(
                 (x_ms - 5, y_ms - 5), 10, 10,
                 facecolor=face, edgecolor="k", linewidth=2.0, zorder=4,
             )
         )
-        ax.plot(  # type: ignore[union-attr]
+        ax.plot(
             [x_ms, bs[0]], [y_ms, bs[1]], "-b", linewidth=1, zorder=2,
         )
-        ax.text(  # type: ignore[union-attr]
+        ax.text(
             x_ms + 8, y_ms + 8, label, fontsize=8, fontweight="bold", color="k", zorder=6,
         )
 
-    ax.plot(  # type: ignore[union-attr]
+    ax.plot(
         float(bs[0]), float(bs[1]), "b^", markersize=10,
         markeredgecolor="k", linewidth=1, zorder=5,
     )
 
-    ax.set_xlim(MAP_XLIM)  # type: ignore[union-attr]
-    ax.set_ylim(MAP_YLIM)  # type: ignore[union-attr]
-    ax.set_xlabel("X Coordinate (in m)", fontsize=12, fontweight="bold")  # type: ignore[union-attr]
-    ax.set_ylabel("Y Coordinate (in m)", fontsize=12, fontweight="bold")  # type: ignore[union-attr]
+    ax.set_xlim(MAP_XLIM)
+    ax.set_ylim(MAP_YLIM)
+    ax.set_xlabel("X Coordinate (in m)", fontsize=12, fontweight="bold")
+    ax.set_ylabel("Y Coordinate (in m)", fontsize=12, fontweight="bold")
     title = f"Time Elapsed = {snap.i_num} s   |   Vehicles: {snap.n_vehicle}"
     if run_progress:
         title = f"{title}   |   {run_progress}"
-    ax.set_title(title, fontsize=14, fontweight="bold")  # type: ignore[union-attr]
+    ax.set_title(title, fontsize=14, fontweight="bold")
 
     legend_handles = [
         Line2D([0], [0], color="m", linewidth=6, label="MS/BS Beam"),
@@ -265,21 +266,21 @@ def draw_figure1_map(
     ]
     if not has_los:
         legend_handles = legend_handles[2:]  # drop beam/route lines when nothing active
-    ax.legend(handles=legend_handles, fontsize=8, loc="upper right")  # type: ignore[union-attr]
+    ax.legend(handles=legend_handles, fontsize=8, loc="upper right")
 
 
 def draw_figure2_packing(
-    ax_pack: object,
-    ax_text: object,
+    ax_pack: Axes,
+    ax_text: Axes,
     snap: StepSnapshot,
 ) -> None:
     rb_w, rb_h = snap.rb
     data = snap.packing.data
     algo_label = ALGORITHM_LABELS.get(snap.packing_algorithm, "Packing")
 
-    ax_pack.clear()  # type: ignore[union-attr]
+    ax_pack.clear()
 
-    ax_pack.add_patch(  # type: ignore[union-attr]
+    ax_pack.add_patch(
         Rectangle(
             (0, 0), 1.0, 1.0,
             facecolor="white", edgecolor="black", linewidth=2.0,
@@ -287,8 +288,8 @@ def draw_figure2_packing(
     )
 
     for i in range(1, 10):
-        ax_pack.axvline(i / 10, color="grey", lw=0.4, ls=":", alpha=0.4)  # type: ignore[union-attr]
-        ax_pack.axhline(i / 10, color="grey", lw=0.4, ls=":", alpha=0.4)  # type: ignore[union-attr]
+        ax_pack.axvline(i / 10, color="grey", lw=0.4, ls=":", alpha=0.4)
+        ax_pack.axhline(i / 10, color="grey", lw=0.4, ls=":", alpha=0.4)
 
     los_vehicle_ids = [v.vehicle_id for v in snap.vehicles if v.link_state]
     unpacked_0 = {
@@ -307,32 +308,32 @@ def draw_figure2_packing(
         else:
             vid = j
         color = _rsb_color_for_vehicle(vid)
-        ax_pack.add_patch(  # type: ignore[union-attr]
+        ax_pack.add_patch(
             Rectangle((nx, ny), nw, nh, facecolor=color, edgecolor="k", linewidth=1.0)
         )
-        ax_pack.text(  # type: ignore[union-attr]
+        ax_pack.text(
             nx + nw / 2, ny + nh / 2, str(vid + 1),
             ha="center", va="center", fontsize=7, fontweight="bold", color="k",
         )
 
-    ax_pack.set_xlim(-PACK_PAD, 1.0 + PACK_PAD)  # type: ignore[union-attr]
-    ax_pack.set_ylim(-PACK_PAD, 1.0 + PACK_PAD)  # type: ignore[union-attr]
-    ax_pack.set_xlabel("Time (normalized)", fontsize=9, fontweight="bold")  # type: ignore[union-attr]
-    ax_pack.set_ylabel("Bandwidth (normalized)", fontsize=9, fontweight="bold")  # type: ignore[union-attr]
+    ax_pack.set_xlim(-PACK_PAD, 1.0 + PACK_PAD)
+    ax_pack.set_ylim(-PACK_PAD, 1.0 + PACK_PAD)
+    ax_pack.set_xlabel("Time (normalized)", fontsize=9, fontweight="bold")
+    ax_pack.set_ylabel("Bandwidth (normalized)", fontsize=9, fontweight="bold")
     _style_axes_bold(ax_pack)
 
     rb_text = (
         f"Resource Block = {rb_w:,} time-slots x {rb_h:,} freq-bins"
         f"  ({T_TOT:.2f} s x {B_TOT/1e9:.2f} GHz)"
     )
-    ax_pack.set_title(algo_label, fontsize=11, fontweight="bold", pad=22)  # type: ignore[union-attr]
-    ax_pack.text(  # type: ignore[union-attr]
+    ax_pack.set_title(algo_label, fontsize=11, fontweight="bold", pad=22)
+    ax_pack.text(
         0.5, 1.01, rb_text,
-        transform=ax_pack.transAxes,  # type: ignore[union-attr]
+        transform=ax_pack.transAxes,
         fontsize=8, fontweight="bold", ha="center", va="bottom", color="#333333",
     )
 
-    ax_pack.text(  # type: ignore[union-attr]
+    ax_pack.text(
         0.98, 0.98, "Each grid cell = 0.1 s x 100 MHz",
         fontsize=7, color="grey", ha="right", va="top",
     )
@@ -346,10 +347,10 @@ def draw_figure2_packing(
         f"Unpacked: {unpacked}\n"
         f"{_format_unpacked_vehicle_numbers(_unpacked_vehicle_numbers(snap))}"
     )
-    ax_text.clear()  # type: ignore[union-attr]
-    ax_text.axis("off")  # type: ignore[union-attr]
-    ax_text.text(  # type: ignore[union-attr]
+    ax_text.clear()
+    ax_text.axis("off")
+    ax_text.text(
         0.02, 0.75, lines, color="red", fontsize=9, ha="left", va="top",
         linespacing=1.3, wrap=True,
-        transform=ax_text.transAxes,  # type: ignore[union-attr]
+        transform=ax_text.transAxes,
     )

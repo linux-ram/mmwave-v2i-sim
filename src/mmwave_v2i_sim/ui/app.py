@@ -67,7 +67,7 @@ def run_desktop_app(config: SimConfig) -> None:
 
     def _sel_label(text: str, *, bold: bool = False, caption: bool = False) -> QLabel:
         lbl = QLabel(text)
-        lbl.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        lbl.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         if caption:
             lbl.setStyleSheet(_CAPTION_STYLE)
         elif bold:
@@ -76,8 +76,8 @@ def run_desktop_app(config: SimConfig) -> None:
 
     def _section(title: str, body: QWidget) -> QFrame:
         frame = QFrame()
-        frame.setFrameShape(QFrame.StyledPanel)
-        frame.setFrameShadow(QFrame.Plain)
+        frame.setFrameShape(QFrame.Shape.StyledPanel)
+        frame.setFrameShadow(QFrame.Shadow.Plain)
         outer = QVBoxLayout(frame)
         outer.setContentsMargins(8, 4, 8, 6)
         outer.setSpacing(4)
@@ -206,7 +206,7 @@ def run_desktop_app(config: SimConfig) -> None:
             row2 = QHBoxLayout()
             row2.addStretch()
             row2.addWidget(_sel_label("Playback interval:"))
-            self._speed_slider = QSlider(Qt.Horizontal)
+            self._speed_slider = QSlider(Qt.Orientation.Horizontal)
             self._speed_slider.setRange(1, 10)
             self._speed_slider.setValue(5)
             self._speed_slider.setMinimumWidth(220)
@@ -234,7 +234,7 @@ def run_desktop_app(config: SimConfig) -> None:
                 "Animation speed only - vehicles advance one route sample per step.",
                 caption=True,
             )
-            speed_cap.setAlignment(Qt.AlignCenter)
+            speed_cap.setAlignment(Qt.AlignmentFlag.AlignCenter)
             col.addWidget(speed_cap)
             return box
 
@@ -248,18 +248,18 @@ def run_desktop_app(config: SimConfig) -> None:
             grid.setColumnStretch(1, 1)
 
             row = 0
-            grid.addWidget(_sel_label("Packing:", bold=True), row, 0, Qt.AlignLeft)
+            grid.addWidget(_sel_label("Packing:", bold=True), row, 0, Qt.AlignmentFlag.AlignLeft)
             self._algo_combo = QComboBox()
-            self._algo_combo.setSizeAdjustPolicy(QComboBox.AdjustToContents)
+            self._algo_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
             for algo in ALGORITHMS:
                 self._algo_combo.addItem(_ALGO_LABELS.get(algo, algo), algo)
             idx = ALGORITHMS.index(self._packing_algo) if self._packing_algo in ALGORITHMS else 0
             self._algo_combo.setCurrentIndex(idx)
             self._algo_combo.currentIndexChanged.connect(self._on_algo_changed)
-            grid.addWidget(self._algo_combo, row, 1, Qt.AlignLeft)
+            grid.addWidget(self._algo_combo, row, 1, Qt.AlignmentFlag.AlignLeft)
             row += 1
 
-            grid.addWidget(_sel_label("Runs:", bold=True), row, 0, Qt.AlignLeft)
+            grid.addWidget(_sel_label("Runs:", bold=True), row, 0, Qt.AlignmentFlag.AlignLeft)
             runs_row = QHBoxLayout()
             runs_row.setContentsMargins(0, 0, 0, 0)
             self._runs_combo = QComboBox()
@@ -279,7 +279,7 @@ def run_desktop_app(config: SimConfig) -> None:
             grid.addWidget(runs_wrap, row, 1)
             row += 1
 
-            grid.addWidget(_sel_label("LoS threshold:", bold=True), row, 0, Qt.AlignLeft)
+            grid.addWidget(_sel_label("LoS threshold:", bold=True), row, 0, Qt.AlignmentFlag.AlignLeft)
             los_row = QHBoxLayout()
             los_row.setContentsMargins(0, 0, 0, 0)
             self._los_spin = QDoubleSpinBox()
@@ -298,11 +298,11 @@ def run_desktop_app(config: SimConfig) -> None:
             grid.addWidget(los_wrap, row, 1)
             row += 1
 
-            grid.addWidget(_sel_label("Route display:", bold=True), row, 0, Qt.AlignLeft)
+            grid.addWidget(_sel_label("Route display:", bold=True), row, 0, Qt.AlignmentFlag.AlignLeft)
             route_row = QHBoxLayout()
             route_row.setContentsMargins(0, 0, 0, 0)
             self._route_combo = QComboBox()
-            self._route_combo.setSizeAdjustPolicy(QComboBox.AdjustToContents)
+            self._route_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
             for mode, label in _ROUTE_LABELS.items():
                 self._route_combo.addItem(label, mode)
             if self._route_display not in _ROUTE_LABELS:
@@ -346,7 +346,7 @@ def run_desktop_app(config: SimConfig) -> None:
             btn_row.addStretch()
             self._download_btn = QPushButton("Download simulation data")
             self._download_btn.setSizePolicy(
-                QSizePolicy.Fixed, QSizePolicy.Fixed,
+                QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed,
             )
             self._download_btn.clicked.connect(self._on_download_session)
             btn_row.addWidget(self._download_btn)

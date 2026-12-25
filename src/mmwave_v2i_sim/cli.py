@@ -52,6 +52,7 @@ def main() -> None:
         run_desktop_app(sim_cfg)
         return
 
+    artifact: dict[str, object]
     if args.batch:
         result = run_density_sweep(num_trials=sim_cfg.num_trials, seed=sim_cfg.seed)
         artifact = {
