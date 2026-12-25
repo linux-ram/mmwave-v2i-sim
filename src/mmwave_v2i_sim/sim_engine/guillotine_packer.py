@@ -136,20 +136,20 @@ def _insert_single(free: list[_Rect], width: int, height: int) -> tuple[_Rect, l
             best_node = _Rect(free_rect.x, free_rect.y, width, height)
             found_perfect = True
             break
-        if height == free_rect.width and width == free_rect.height:
+        elif height == free_rect.width and width == free_rect.height:
             best_idx = free_idx
             best_flipped = True
             best_node = _Rect(free_rect.x, free_rect.y, height, width)
             found_perfect = True
             break
-        if width <= free_rect.width and height <= free_rect.height:
+        elif width <= free_rect.width and height <= free_rect.height:
             score = _score_best_short_side_fit(width, height, free_rect)
             if best_score is None or score < best_score:
                 best_score = score
                 best_idx = free_idx
                 best_flipped = False
                 best_node = _Rect(free_rect.x, free_rect.y, width, height)
-        if height <= free_rect.width and width <= free_rect.height:
+        elif height <= free_rect.width and width <= free_rect.height:
             score = _score_best_short_side_fit(height, width, free_rect)
             if best_score is None or score < best_score:
                 best_score = score
