@@ -11,6 +11,7 @@ c++ -std=c++17 -O2 vendor/RectangleBinPack/2drbp_parity.cpp \
   vendor/RectangleBinPack/GuillotineBinPack.cpp vendor/RectangleBinPack/Rect.cpp \
   -o vendor/RectangleBinPack/2drbp_parity
 c++ -std=c++17 -O2 vendor/RectangleBinPack/2drbp_maxrects.cpp \
+  vendor/RectangleBinPack/GuillotineBinPack.cpp vendor/RectangleBinPack/Rect.cpp \
   -o vendor/RectangleBinPack/2drbp_maxrects
 # Optional: install OSM road-snapped routes support
 pip install -e ".[osm]"
