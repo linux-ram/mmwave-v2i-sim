@@ -13,6 +13,9 @@ pip install -e ".[dev]"
 - **Tectonic** (recommended on macOS): `brew install tectonic`
 - **pdfLaTeX**: TeX Live / MacTeX (`pdflatex` on `PATH`)
 
+`paper/IEEEtran.cls` and `paper/cite.sty` are included in the repository, so a small
+TeX install such as TinyTeX can build the PDF without extra LaTeX packages.
+
 ## One-command build
 
 From the repository root:
@@ -40,7 +43,7 @@ python scripts/generate_paper_figures.py
 
 ## CI
 
-The [Paper PDF workflow](https://github.com/linux-ram/mmwave-v2i-sim/actions/workflows/paper.yml) also builds `main.pdf` on Ubuntu with TeX Live and uploads an artifact.
+The [Paper PDF workflow](https://github.com/linux-ram/mmwave-v2i-sim/actions/workflows/paper.yml) also builds `main.pdf` on Ubuntu with TeX Live (including `texlive-publishers`) and uploads an artifact.
 
 ## Citing the paper
 

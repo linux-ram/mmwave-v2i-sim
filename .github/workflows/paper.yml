@@ -18,7 +18,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install TeX Live
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended
+        # IEEEtran.cls ships in texlive-publishers. It is also vendored in paper/.
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended texlive-publishers
       - run: pip install -r requirements-lock.txt && pip install -e ".[dev]"
       - run: bash scripts/build_paper.sh
       - uses: actions/upload-artifact@v4

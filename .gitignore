@@ -18,3 +18,8 @@ vendor/RectangleBinPack/2drbp_maxrects
 vendor/RectangleBinPack/2drbp_ordered
 vendor/RectangleBinPack/2drbp_seq
 vendor/RectangleBinPack/2drbp_test
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
