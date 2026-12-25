@@ -24,4 +24,4 @@ python -m mmwave_v2i_sim.cli --gui
 
 ## Full feature set
 
-See [RELEASE_NOTES_v0.2.0.md](RELEASE_NOTES_v0.2.0.md) for ZIP export, paper PDF, city presets, and citation helpers.
+See [RELEASE_NOTES_v0.2.0.md](RELEASE_NOTES_v0.2.md) for ZIP export, paper PDF, city presets, and citation helpers.
