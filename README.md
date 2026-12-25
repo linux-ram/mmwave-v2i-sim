@@ -99,11 +99,9 @@ Mean trim loss falls as more vehicles share the resource block.
 
 Other commands:
 
-| Command | What it does |
-|---------|--------------|
-| `python scripts/demo_city_presets.py` | Runs the Boston, San Francisco and RTP city presets of the research engine |
-| `python scripts/generate_validation_report.py` | Writes `artifacts/validation/validation_report.md` |
-| `bash scripts/build_paper.sh` | Rebuilds the technical report PDF (needs Tectonic or pdfLaTeX) |
+- `python scripts/demo_city_presets.py` runs the Boston, San Francisco and RTP city presets of the research engine.
+- `python scripts/generate_validation_report.py` writes `artifacts/validation/validation_report.md`.
+- `bash scripts/build_paper.sh` rebuilds the technical report PDF (needs Tectonic or pdfLaTeX).
 
 ## How it works
 
