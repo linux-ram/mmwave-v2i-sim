@@ -33,8 +33,8 @@ The GUI layout:
 
 Two-row centered panel:
 
-- **Row 1 — buttons:** Play/Pause · Step · Fwd/Back direction toggle · Terminate
-- **Row 2 — knobs:** Playback interval slider (ms/step) · Vehicles button group (1 / 2 / 5 / 10 / 50)
+- **Row 1 — buttons:** Play/Pause, Step, Fwd/Back direction toggle, Terminate
+- **Row 2 — knobs:** Playback interval slider (ms/step), Vehicles button group (1 / 2 / 5 / 10 / 50)
 
 | Control | Description |
 |---------|-------------|
