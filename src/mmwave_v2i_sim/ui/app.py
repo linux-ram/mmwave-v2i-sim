@@ -24,7 +24,8 @@ from mmwave_v2i_sim.sim_engine.visualize import draw_figure1_map, draw_figure2_p
 _RUN_COUNT_OPTIONS = [1, 5, 20, 50]
 
 _HEADER_STYLE = "font-weight: bold; font-size: 11px; padding: 2px 0; letter-spacing: 1px;"
-_CAPTION_STYLE = "color: #FFFFFF; font-size: 10px; font-weight: 600;"
+# Hint text follows the system palette so it stays readable in light and dark themes.
+_CAPTION_STYLE = "color: palette(window-text); font-size: 10px; font-weight: 600;"
 
 
 _ALGO_LABELS = {
