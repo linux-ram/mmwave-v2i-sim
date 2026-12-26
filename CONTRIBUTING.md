@@ -60,7 +60,7 @@ If you change the simulator, the numerical results of the default run and the ba
 
 `sim_engine` is the default engine. The GUI and `python -m mmwave_v2i_sim.cli` always use it, and it follows the original MATLAB simulator: bundled street routes, route-based line-of-sight probability, and 2D packing of resource requests.
 
-The research engine in `core/` is older. It uses synthetic city grids, several base stations, the city presets and 28/39 GHz channel settings, and it is selected by configs whose `matlab.engine` is `legacy_research`. It is reached through `scripts/demo_city_presets.py`, `scripts/bench_scale.py` and `scripts/generate_validation_report.py`, not through the CLI. The CLI reads only the `matlab` section of a config, so passing a research-engine config to the CLI still runs `sim_engine`.
+The research engine in `core/` is older. It uses synthetic city grids, several base stations, the city presets and 28/39 GHz channel settings, and it is selected by configs whose `matlab.engine` is `legacy_research`. Run it with `scripts/demo_city_presets.py`, `scripts/bench_scale.py` and `scripts/generate_validation_report.py`.
 
 ## Proposing a change
 

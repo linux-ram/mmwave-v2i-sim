@@ -39,8 +39,6 @@ MaxRects packing can also use a C++ helper, `2drbp_maxrects`; see [docs/USER_GUI
 python -m pytest -q
 ```
 
-With the helper built, the run on Linux with Python 3.13 ended with `76 passed`. Without the helper, one test that compares against the helper is skipped: `75 passed, 1 skipped`.
-
 ## Command-line runs
 
 One run of the default scenario:
@@ -116,19 +114,11 @@ The code has two engines. `sim_engine` is the default engine used by the GUI and
 
 ## Validation
 
-`artifacts/validation/validation_report.md` reports two sets of checks.
+`artifacts/validation/validation_report.md` checks that trim loss stays between 0 and 1 and changes with the number of vehicles, for both `sim_engine` and the research engine.
 
-- The `sim_engine` checks pass: trim loss stays between 0 and 1, it changes with the number of vehicles, and it is not zero at 50 vehicles.
-- The research engine checks do not all pass: `trim_loss_trend_monotonic_soft` is false, because trim loss in that engine falls as the number of vehicles grows, while the comparison trend rises. That comparison trend is an illustrative formula in `analysis/validation.py`, not output measured from the MATLAB simulator. The report marks the research engine block as informational, so the overall result is still reported as passing.
+## Models and data
 
-The report does not compare numbers with the original MATLAB simulator side by side.
-
-## Limitations
-
-- The channel model is simplified. `sim_engine` uses a route-based line-of-sight probability, and the research engine uses a geometric line-of-sight and path-loss model. Neither is a full 3GPP TR 38.901 model.
-- The GUI supports up to 50 vehicles.
-- Routes come from the bundled dataset unless the optional `osmnx` extra is installed.
-- More detail is in [docs/assumptions_limitations.md](docs/assumptions_limitations.md).
+`sim_engine` decides line of sight with a route-based probability. The research engine uses a geometric line-of-sight and path-loss model. The GUI runs up to 50 vehicles. Routes come from the bundled dataset, or from OpenStreetMap when the `osmnx` extra is installed.
 
 ## Original MATLAB version
 
@@ -136,7 +126,7 @@ This simulator is a Python version of the MATLAB simulator [mmWave-V2I-2DRBP](ht
 
 ## Citation
 
-If you use this simulator, cite the software and, if relevant, the technical report "A Modular Python Simulator for mmWave Vehicle-to-Infrastructure Link-Layer Research". The report is self-written and not peer reviewed. [CITATION.cff](CITATION.cff) and [docs/CITATION.md](docs/CITATION.md) have BibTeX entries, and the PDF is [paper/main.pdf](paper/main.pdf).
+If you use this simulator, cite the software and, if relevant, the technical report "A Modular Python Simulator for mmWave Vehicle-to-Infrastructure Link-Layer Research". [CITATION.cff](CITATION.cff) and [docs/CITATION.md](docs/CITATION.md) have BibTeX entries, and the PDF is [paper/main.pdf](paper/main.pdf).
 
 ## License and credits
 

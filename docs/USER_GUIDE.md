@@ -133,7 +133,7 @@ python -m mmwave_v2i_sim.cli --batch
 
 Sweeps `nVehicle ∈ {1, 2, 5, 10, 50}` across 5 trials and reports mean/std trim loss.
 
-## Scale limits (v0.1)
+## Scale
 
 | Mode | Max vehicles | Config / entry |
 |------|--------------|----------------|
