@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 from typing import cast
 
+import pytest
+
 
 def _run_cli(*extra: str, output: Path) -> dict[str, object]:
     cmd = [
@@ -20,6 +22,23 @@ def _run_cli(*extra: str, output: Path) -> dict[str, object]:
     ]
     subprocess.run(cmd, check=True, capture_output=True, text=True)
     return cast(dict[str, object], json.loads(output.read_text(encoding="utf-8")))
+
+
+@pytest.mark.parametrize("contents", [None, "matlab: [", "matlab: {p_los_thresh: 2}"])
+def test_bad_config_reports_a_short_error(tmp_path: Path, contents: str | None) -> None:
+    config = tmp_path / "scenario.yaml"
+    if contents is not None:
+        config.write_text(contents, encoding="utf-8")
+    output = tmp_path / "result.json"
+    result = subprocess.run(
+        [sys.executable, "-m", "mmwave_v2i_sim.cli", "--config", str(config), "--output", str(output)],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 2
+    assert str(config) in result.stderr
+    assert "Traceback" not in result.stderr
+    assert not output.exists()
 
 
 def test_headless_sim_engine_export(tmp_path: Path) -> None:
