@@ -6,6 +6,9 @@ import argparse
 import json
 from pathlib import Path
 
+import yaml
+from pydantic import ValidationError
+
 from mmwave_v2i_sim.config.schema import SimConfig, ScenarioConfig, load_scenario_config
 from mmwave_v2i_sim.sim_engine.batch import run_density_sweep
 from mmwave_v2i_sim.sim_engine.engine import SimSession
@@ -44,8 +47,16 @@ def _sim_config(config: ScenarioConfig) -> SimConfig:
 
 
 def main() -> None:
-    args = build_parser().parse_args()
-    config = load_scenario_config(args.config)
+    parser = build_parser()
+    args = parser.parse_args()
+    try:
+        config = load_scenario_config(args.config)
+    except ValidationError as exc:
+        error = exc.errors()[0]
+        field = ".".join(map(str, error["loc"])) or "scenario"
+        parser.error(f"--config {args.config}: {field}: {error['msg']}")
+    except (OSError, UnicodeError, yaml.YAMLError) as exc:
+        parser.error(f"--config {args.config}: {str(exc).splitlines()[0]}")
     sim_cfg = _sim_config(config)
 
     if args.gui:
